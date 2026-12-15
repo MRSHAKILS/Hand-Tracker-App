@@ -2,7 +2,6 @@ package com.handtracker.fingerspark
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.os.SystemClock
@@ -35,10 +34,6 @@ class GalaxyCircleView @JvmOverloads constructor(
             }
         }
 
-    init {
-        setLayerType(LAYER_TYPE_SOFTWARE, null)
-    }
-
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         start()
@@ -69,12 +64,21 @@ class GalaxyCircleView @JvmOverloads constructor(
         val elapsed = if (motionEnabled) (SystemClock.uptimeMillis() - startTime) / 1000f else 0f
         val radius = size * 0.31f
 
+        canvas.save()
+        canvas.translate(cx, cy)
+        canvas.rotate(elapsed * 15f)
+        dotPaint.color = SparkStyle.paper
+        repeat(8) {
+            canvas.rotate(45f)
+            canvas.drawRoundRect(-size * .035f, -size * .18f, size * .035f, 0f, 6f, 6f, dotPaint)
+        }
+        canvas.restore()
         ringBounds.set(cx - radius, cy - radius, cx + radius, cy + radius)
-        drawRing(canvas, elapsed * 22f, 248f, 88f, Color.rgb(33, 115, 86))
-        drawRing(canvas, elapsed * -18f, 38f, 48f, Color.rgb(221, 105, 91))
+        drawRing(canvas, elapsed * 22f, 248f, 88f, SparkStyle.lime)
+        drawRing(canvas, elapsed * -18f, 38f, 48f, SparkStyle.pink)
 
-        drawOrbitDot(canvas, cx, cy, radius, elapsed, 0f, Color.rgb(221, 105, 91), 5f)
-        drawOrbitDot(canvas, cx, cy, radius * 0.86f, elapsed, 2.1f, Color.rgb(33, 115, 86), 4f)
+        drawOrbitDot(canvas, cx, cy, radius, elapsed, 0f, SparkStyle.pink, size * .055f)
+        drawOrbitDot(canvas, cx, cy, radius * 0.86f, elapsed, 2.1f, SparkStyle.lime, size * .04f)
 
         if (running) {
             postInvalidateOnAnimation()
@@ -89,7 +93,7 @@ class GalaxyCircleView @JvmOverloads constructor(
 
     private fun drawRing(canvas: Canvas, rotation: Float, start: Float, sweep: Float, color: Int) {
         ringPaint.color = color
-        ringPaint.strokeWidth = width.coerceAtMost(height) * 0.025f
+        ringPaint.strokeWidth = width.coerceAtMost(height) * 0.04f
         canvas.save()
         canvas.rotate(rotation, width / 2f, height / 2f)
         canvas.drawArc(ringBounds, start, sweep, false, ringPaint)

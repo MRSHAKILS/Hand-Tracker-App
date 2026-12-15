@@ -29,9 +29,9 @@ class FingerOverlayView @JvmOverloads constructor(
         style = Paint.Style.FILL
     }
     private val targetPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.rgb(19, 200, 192)
+        color = SparkStyle.pink
         style = Paint.Style.FILL
-        setShadowLayer(24f, 0f, 0f, Color.rgb(255, 216, 77))
+        setShadowLayer(12f, 0f, 0f, SparkStyle.ink)
     }
     private val targetRingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.argb(210, 255, 248, 216)
@@ -39,10 +39,12 @@ class FingerOverlayView @JvmOverloads constructor(
         strokeWidth = 6f
     }
     private val scorePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.rgb(255, 248, 216)
-        textSize = 48f
+        color = SparkStyle.pink
+        textSize = 17f * resources.displayMetrics.density
         typeface = Typeface.DEFAULT_BOLD
-        setShadowLayer(8f, 0f, 4f, Color.argb(180, 0, 0, 0))
+    }
+    private val scoreBase = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = SparkStyle.surface
     }
     private val palettePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
@@ -382,13 +384,13 @@ class FingerOverlayView @JvmOverloads constructor(
             val cx = rect.centerX()
             val cy = rect.centerY()
 
-            palettePaint.color = Color.argb(92, 23, 34, 47)
+            palettePaint.color = Color.argb(220, 23, 23, 27)
             canvas.drawCircle(cx, cy, radius + 10f, palettePaint)
             palettePaint.color = swatch.color
             canvas.drawCircle(cx, cy, radius, palettePaint)
 
             if (index == activeColorIndex) {
-                paletteRingPaint.color = swatch.glow
+                paletteRingPaint.color = SparkStyle.paper
                 paletteRingPaint.alpha = 255
                 canvas.drawCircle(cx, cy, radius + 7f, paletteRingPaint)
             } else if (index == hoveredSwatchIndex) {
@@ -459,13 +461,17 @@ class FingerOverlayView @JvmOverloads constructor(
     }
 
     private fun drawGameCursor(canvas: Canvas, x: Float, y: Float) {
-        dotPaint.color = Color.rgb(255, 216, 77)
-        dotPaint.setShadowLayer(28f, 0f, 0f, Color.rgb(255, 91, 154))
+        dotPaint.color = SparkStyle.lime
+        dotPaint.setShadowLayer(12f, 0f, 0f, SparkStyle.ink)
         canvas.drawCircle(x, y, 18f, dotPaint)
     }
 
     private fun drawScore(canvas: Canvas) {
-        canvas.drawText("$scoreLabel $score", 28f, 68f, scorePaint)
+        val unit = resources.displayMetrics.density
+        val label = "$scoreLabel $score"
+        canvas.drawRoundRect(12f * unit, 12f * unit, scorePaint.measureText(label) + 36f * unit,
+            48f * unit, 8f * unit, 8f * unit, scoreBase)
+        canvas.drawText(label, 24f * unit, 30f * unit - (scorePaint.ascent() + scorePaint.descent()) / 2f, scorePaint)
     }
 
     private fun drawTarget(

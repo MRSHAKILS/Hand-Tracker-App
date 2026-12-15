@@ -406,10 +406,10 @@ class MainActivity : ComponentActivity() {
             contentDescription = description
             setImageResource(icon)
             setColorFilter(if (background == R.drawable.round_button_blue) SparkStyle.ink
-                else if (background == R.drawable.round_button_coral) SparkStyle.coral else Color.WHITE)
+                else if (background == R.drawable.round_button_coral) SparkStyle.pink else Color.WHITE)
             this.background = SparkStyle.touchSurface(
                 when (background) {
-                    R.drawable.round_button_blue -> SparkStyle.mint
+                    R.drawable.round_button_blue -> SparkStyle.lime
                     else -> Color.TRANSPARENT
                 },
                 dp(8).toFloat(),
@@ -471,16 +471,16 @@ class MainActivity : ComponentActivity() {
         homeContent = panel
 
         homeTitle = TextView(this).apply {
-            setTextColor(SparkStyle.ink)
-            textSize = 28f
-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-            gravity = Gravity.START
+            setTextColor(SparkStyle.paper)
+            textSize = 34f
+            typeface = Typeface.create("sans-serif-black", Typeface.NORMAL)
+            gravity = Gravity.CENTER
             maxLines = 2
             ellipsize = TextUtils.TruncateAt.END
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
                 this,
                 24,
-                28,
+                34,
                 2,
                 TypedValue.COMPLEX_UNIT_SP
             )
@@ -488,8 +488,8 @@ class MainActivity : ComponentActivity() {
 
         homeMessage = TextView(this).apply {
             setTextColor(SparkStyle.secondary)
-            textSize = 15f
-            gravity = Gravity.START
+            textSize = 16f
+            gravity = Gravity.CENTER
             setPadding(0, dp(6), 0, dp(20))
         }
 
@@ -512,7 +512,7 @@ class MainActivity : ComponentActivity() {
         homeLanguageButton = Button(this).apply {
             textSize = 14f
             typeface = Typeface.DEFAULT_BOLD
-            setTextColor(SparkStyle.ink)
+            setTextColor(SparkStyle.paper)
             setBackgroundResource(R.drawable.button_language_circle)
             minWidth = 0
             minHeight = 0
@@ -591,7 +591,7 @@ class MainActivity : ComponentActivity() {
         }
 
         creatorName = TextView(this).apply {
-            setTextColor(SparkStyle.ink)
+            setTextColor(SparkStyle.paper)
             textSize = 13f
             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
         }
@@ -660,7 +660,7 @@ class MainActivity : ComponentActivity() {
         nameLanguageButton = Button(this).apply {
             textSize = 14f
             typeface = Typeface.DEFAULT_BOLD
-            setTextColor(SparkStyle.ink)
+            setTextColor(SparkStyle.paper)
             setBackgroundResource(R.drawable.button_language_circle)
             minWidth = 0
             minHeight = 0
@@ -674,15 +674,15 @@ class MainActivity : ComponentActivity() {
         }
 
         nameTitle = TextView(this).apply {
-            setTextColor(SparkStyle.ink)
-            textSize = 28f
-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-            gravity = Gravity.START
+            setTextColor(SparkStyle.paper)
+            textSize = 34f
+            typeface = Typeface.create("sans-serif-black", Typeface.NORMAL)
+            gravity = Gravity.CENTER
             maxLines = 2
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
                 this,
                 24,
-                28,
+                34,
                 2,
                 TypedValue.COMPLEX_UNIT_SP
             )
@@ -690,16 +690,19 @@ class MainActivity : ComponentActivity() {
 
         nameMessage = TextView(this).apply {
             setTextColor(SparkStyle.secondary)
-            textSize = 15f
-            gravity = Gravity.START
+            textSize = 16f
+            gravity = Gravity.CENTER
             setPadding(0, dp(8), 0, dp(24))
         }
 
         nameInput = EditText(this).apply {
             textSize = 18f
             setSingleLine(true)
-            setTextColor(Color.rgb(11, 18, 29))
-            setHintTextColor(Color.rgb(110, 122, 137))
+            setTextColor(SparkStyle.ink)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                textCursorDrawable?.mutate()?.setTint(SparkStyle.ink)
+            }
+            setHintTextColor(Color.rgb(86, 86, 99))
             setBackgroundResource(R.drawable.input_name)
             minHeight = dp(56)
             maxLines = 1
@@ -722,7 +725,7 @@ class MainActivity : ComponentActivity() {
             isAllCaps = false
             letterSpacing = 0f
             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-            setTextColor(Color.WHITE)
+            setTextColor(SparkStyle.ink)
             setBackgroundResource(R.drawable.button_primary)
             minHeight = dp(56)
             minWidth = 0
@@ -767,7 +770,7 @@ class MainActivity : ComponentActivity() {
     private fun createArtworkSlot(): FrameLayout = FrameLayout(this).apply {
         layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
-            dp(176)
+            dp(176), 1f
         )
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
     }
@@ -783,19 +786,19 @@ class MainActivity : ComponentActivity() {
         val wordmark = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         wordmark.addView(ImageView(this).apply {
             setImageResource(R.drawable.ic_game_mode)
-            setColorFilter(SparkStyle.paintAccent)
+            setColorFilter(SparkStyle.lime)
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }, LinearLayout.LayoutParams(dp(26), dp(26)).apply { marginEnd = dp(8) })
         wordmark.addView(TextView(this).apply {
             setText(R.string.app_name)
-            textSize = 20f
-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-            setTextColor(SparkStyle.ink)
+            textSize = 22f
+            typeface = Typeface.create("sans-serif-black", Typeface.ITALIC)
+            setTextColor(SparkStyle.paper)
             gravity = Gravity.CENTER_VERTICAL
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
-                this, 12, 20, 1, TypedValue.COMPLEX_UNIT_SP
+                this, 12, 22, 1, TypedValue.COMPLEX_UNIT_SP
             )
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         container.addView(wordmark, FrameLayout.LayoutParams(
@@ -840,11 +843,12 @@ class MainActivity : ComponentActivity() {
         val ringSize = if (compactArtwork) 80 else 96
         val handSize = if (compactArtwork) 96 else 112
         galaxyCircleView.layoutParams = FrameLayout.LayoutParams(dp(ringSize), dp(ringSize)).apply {
-            gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            gravity = Gravity.CENTER
+            bottomMargin = dp(spec.artworkHeight - ringSize) / 2
         }
         handAnimationView.layoutParams = FrameLayout.LayoutParams(dp(handSize), dp(handSize)).apply {
-            gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            topMargin = dp(spec.artworkHeight - handSize)
+            gravity = Gravity.CENTER
+            topMargin = dp(spec.artworkHeight - handSize) / 2
         }
         modeChoices.orientation = if (spec.stackModes) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
         listOf(paintModeCard, gameModeCard).forEachIndexed { index, card ->
@@ -861,6 +865,18 @@ class MainActivity : ComponentActivity() {
         }
         controlTray.layoutParams = (controlTray.layoutParams as FrameLayout.LayoutParams).apply {
             this.width = dp(spec.toolbarWidth)
+        }
+    }
+
+    private fun reveal(vararg views: View) {
+        val motion = isMotionEnabled()
+        views.forEachIndexed { index, view ->
+            view.animate().cancel()
+            view.translationY = if (motion) dp(14).toFloat() else 0f
+            view.alpha = if (motion) 0f else 1f
+            if (motion) view.animate().alpha(1f).translationY(0f)
+                .setStartDelay(index * 38L).setDuration(240L)
+                .setInterpolator(android.view.animation.DecelerateInterpolator()).start()
         }
     }
 
@@ -980,6 +996,7 @@ class MainActivity : ComponentActivity() {
         updateLanguageText()
         homePanel.visibility = View.VISIBLE
         homePanel.bringToFront()
+        reveal(homeTitle, homeMessage, paintModeCard, gameModeCard)
         hideCameraControls(immediate = true)
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
@@ -998,6 +1015,7 @@ class MainActivity : ComponentActivity() {
         homePanel.visibility = View.GONE
         namePanel.visibility = View.VISIBLE
         namePanel.bringToFront()
+        reveal(nameTitle, nameMessage, nameInput, nameSaveButton)
         hideCameraControls(immediate = true)
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
@@ -1029,7 +1047,7 @@ class MainActivity : ComponentActivity() {
         controlTray.animate()
             .alpha(1f)
             .translationY(0f)
-            .setDuration(160L)
+            .setDuration(if (isMotionEnabled()) 160L else 0L)
             .start()
         val accessibility = getSystemService(Context.ACCESSIBILITY_SERVICE) as AccessibilityManager
         if (!accessibility.isTouchExplorationEnabled) {
@@ -1044,7 +1062,7 @@ class MainActivity : ComponentActivity() {
     private fun hideCameraControls(immediate: Boolean = false) {
         controlsHandler.removeCallbacks(hideControlsRunnable)
 
-        if (immediate) {
+        if (immediate || !isMotionEnabled()) {
             controlTray.animate().cancel()
             controlTray.alpha = 0f
             controlTray.translationY = dp(18).toFloat()
@@ -1317,11 +1335,11 @@ class MainActivity : ComponentActivity() {
                 saveName = "Let's play",
                 nameNeeded = "Please enter a name",
                 homeGreeting = "Hi, %s!",
-                homeMessage = "What shall we make today?",
+                homeMessage = "What do you feel like playing?",
                 paintMode = "Paint",
-                paintModeInfo = "Air canvas",
+                paintModeInfo = "Draw in the air",
                 gameMode = "Game",
-                gameModeInfo = "Spark chase",
+                gameModeInfo = "Catch the spark",
                 creatorName = "Built by Shakil",
                 creatorInfo = "Engineer, NSU",
                 switchCamera = "Switch camera",
@@ -1344,11 +1362,11 @@ class MainActivity : ComponentActivity() {
                 saveName = "চলো খেলি",
                 nameNeeded = "দয়া করে নাম লিখো",
                 homeGreeting = "হাই, %s!",
-                homeMessage = "আজ কী বানাবে?",
-                paintMode = "Paint",
-                paintModeInfo = "আকাশে আঁকা",
-                gameMode = "Game",
-                gameModeInfo = "স্পার্কের খেলা",
+                homeMessage = "আজ কী খেলবে?",
+                paintMode = "আঁকি",
+                paintModeInfo = "বাতাসে আঁকো",
+                gameMode = "খেলি",
+                gameModeInfo = "স্পার্ক ধরো",
                 creatorName = "শাকিলের তৈরি",
                 creatorInfo = "NSUer ইঞ্জিনিয়ার, তোমার জন্য বানিয়েছি ।",
                 switchCamera = "ক্যামেরা বদলাও",

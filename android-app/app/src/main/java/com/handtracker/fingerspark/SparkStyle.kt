@@ -6,15 +6,13 @@ import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 
 internal object SparkStyle {
-    val ink = Color.rgb(31, 44, 49)
-    val secondary = Color.rgb(83, 102, 105)
-    val surface = Color.rgb(248, 250, 249)
-    val mint = Color.rgb(220, 242, 231)
-    val coral = Color.rgb(255, 229, 219)
-    val paintAccent = Color.rgb(28, 112, 88)
-    val gameAccent = Color.rgb(177, 70, 51)
-    val rule = Color.rgb(219, 228, 223)
-    val toolbar = Color.rgb(31, 44, 49)
+    val ink = Color.parseColor("#19191D")
+    val paper = Color.parseColor("#FFFCF4")
+    val secondary = Color.parseColor("#CAC8D1")
+    val surface = Color.parseColor("#17171B")
+    val lime = Color.parseColor("#C3FA63")
+    val pink = Color.parseColor("#FFA8CC")
+    val rule = Color.parseColor("#46464E")
 
     fun surface(color: Int, radius: Float): GradientDrawable = GradientDrawable().apply {
         setColor(color)

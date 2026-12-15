@@ -6,9 +6,9 @@ The repository also contains the original browser prototype. The Android applica
 
 ## Download Android APK
 
-**[Download Finger Spark v1.1.0 - signed APK](https://github.com/MRSHAKILS/Hand-Tracker-App/releases/download/v1.1.0/Finger-Spark-v1.1.0.apk)**
+**[Download Finger Spark v1.2.0 - signed APK](https://github.com/MRSHAKILS/Hand-Tracker-App/releases/download/v1.2.0/Finger-Spark-v1.2.0.apk)**
 
-[Release notes and SHA-256 checksum](https://github.com/MRSHAKILS/Hand-Tracker-App/releases/tag/v1.1.0)
+[Release notes](https://github.com/MRSHAKILS/Hand-Tracker-App/releases/tag/v1.2.0) | [SHA-256 checksum](https://github.com/MRSHAKILS/Hand-Tracker-App/releases/download/v1.2.0/Finger-Spark-v1.2.0.apk.sha256)
 
 Requires Android 7.0 / API 24 or newer and a camera. This is a preview release: automated checks pass, but physical-device acceptance is still pending. The installed app runs offline.
 
@@ -16,7 +16,11 @@ Requires Android 7.0 / API 24 or newer and a camera. This is a preview release: 
 2. Open it and allow installation from the browser or file manager if prompted.
 3. Install Finger Spark, then grant camera permission when choosing a mode.
 
-The signed v1.0.0 release can be updated in place. An earlier debug APK must be uninstalled first because its signing certificate differs from this release. Uninstalling clears the saved name/language and Android 7-9 app-specific captures. Android 10+ gallery captures are stored separately.
+**Upgrading:** Install over signed v1.0.0 or v1.1.0 without uninstalling. A debug build uses a different certificate and must be uninstalled first. Uninstalling clears the saved name, language, and Android 7-9 app-specific captures. Android 10+ gallery captures are stored separately.
+
+### What's new in v1.2.0
+
+The [Pocket Arcade redesign](android-app/docs/design-direction.md) pairs a lime marker with Paint and a pink target with Game. The camera view now gives the score a solid background and outlines the selected swatch. The new entrance animations respect battery saver and system motion settings on supported devices.
 
 ## Capabilities
 
@@ -125,7 +129,7 @@ Move the fingertip cursor onto the target. Hit distance is evaluated in screen p
 
 Tap the camera screen to show the bottom toolbar. It contains home, camera switch, capture, sound, and exit actions, and hides after approximately 2.6 seconds.
 
-The circular language control is available on name entry and home. Mode names remain Paint and Game in both languages.
+Use the circular Bn/En control on name entry or home. In Bangla, Paint appears as **আঁকি** and Game as **খেলি**.
 
 ## Offline Behavior And Data Handling
 
@@ -263,7 +267,7 @@ Verification for this revision:
 | Check | Result |
 | --- | --- |
 | Debug APK assembly | Passed |
-| Signed release assembly | Passed for v1.1.0; release certificate and version metadata verified |
+| Signed release assembly | Passed for v1.2.0 (version code 4); release certificate and version metadata verified |
 | Android lint | Passed with no errors; dependency-version and portrait-orientation warnings remain |
 | Release lint and unit tests | Passed; 23 release-variant tests |
 | Local regression tests | 23 passed: responsive layout policy, session invalidation, frame ownership, crop mapping, visible target placement, screen-space hits, and capture cancellation |

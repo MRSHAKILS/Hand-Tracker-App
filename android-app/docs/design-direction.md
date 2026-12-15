@@ -7,12 +7,12 @@ distinct Paint and Game entry points, accessible controls, restrained motion, an
 layouts that hold up with Bangla, long names, and larger text. Preserve every
 existing feature and fully offline operation.
 
-## Identity: Creative Studio
+## Identity: Pocket Arcade
 
-The visual direction is a small creative studio: a quiet canvas, deliberate ink
-typography, and two illustrated choices. Paint uses a green brush motif; Game
-uses a coral target motif. These illustrations represent the activities and are
-drawn locally with Android Canvas.
+A charcoal graph-paper background frames the hand and rotating spark. The two
+mode choices use bold black outlines: a striped marker on lime for Paint and
+a dart on pink for Game. Both illustrations are drawn locally with Android Canvas.
+The score sits on a solid backing so it stays legible over the camera feed.
 
 This is a custom native Views design informed by Material principles. It does
 not add a Material component framework, a web wrapper, or a network dependency.
@@ -21,23 +21,22 @@ not add a Material component framework, a web wrapper, or a network dependency.
 
 | Role | Value |
 | --- | --- |
-| Background | `#F8FAF9` |
-| Primary text and camera toolbar | `#1F2C31` |
-| Secondary text | `#536669` |
-| Paint surface | `#DCF2E7` |
-| Paint accent and primary action | `#1C7058` |
-| Game surface | `#FFE5DB` |
-| Game accent | `#B14633` |
-| Dividers | `#DBE4DF` |
-| Primary heading | 28 sp, medium |
-| Mode title | 22 sp, medium |
+| Background and camera toolbar | `#17171B` |
+| Primary text | `#FFFCF4` |
+| Secondary text | `#CAC8D1` |
+| Text on bright surfaces | `#19191D` |
+| Paint and primary action | `#C3FA63` |
+| Game and score | `#FFA8CC` |
+| Dividers | `#46464E` |
+| Primary heading | 24 to 34 sp, black weight |
+| Mode title | 24 sp, black weight |
 | Mode detail | 14 sp |
 | Surface radius | 8 dp |
 | Normal side inset | 24 dp |
 | Maximum content width | 560 dp |
 | Maximum camera toolbar width | 352 dp |
 
-Typography uses the system font with a medium weight. Labels wrap where needed.
+Typography uses the system font with heavier display weights. Labels wrap where needed.
 Greeting text can ellipsize after two lines; the full saved name remains intact.
 
 ## Layout
@@ -47,7 +46,7 @@ Greeting text can ellipsize after two lines; the full saved name remains intact.
 - Greeting, mode choices, and creator information stay in the lower content flow.
 - Mode choices use two equal-width, equal-height columns when space permits.
 - Content below 288 dp wide, or a font scale above 1.25, switches to stacked mode rows.
-- Short windows reduce the artwork region from 176 to 140 dp.
+- Short windows reduce the minimum artwork height from 176 to 140 dp.
 - Larger windows center the content within a 560 dp column.
 - Content remains scrollable. The keyboard inset and fixed header have reserved space.
 - Creator information has a divider and small circular portrait rather than another card.
@@ -63,6 +62,7 @@ Greeting text can ellipsize after two lines; the full saved name remains intact.
 - Buttons use visible ripple feedback and icon tooltips.
 - Screen-reader touch exploration prevents premature toolbar auto-hide.
 - On supported Android versions, toolbar timeout respects the accessibility timeout.
+- Entry elements rise 14 dp over 240 ms with a 38 ms stagger.
 - Disabled system animations or battery saver produce a static home illustration
   and skip the animated splash.
 - No decorative background animation runs continuously.
@@ -73,7 +73,7 @@ Greeting text can ellipsize after two lines; the full saved name remains intact.
 mode-choice presentation and static Canvas art. `HomeLayoutPolicy.kt` centralizes
 responsive layout decisions and has six focused JVM tests.
 
-The UI update is version 1.1.0. Device screenshots and live touch verification
+This redesign follows the 1.1.0 preview. Device screenshots and live touch verification
 are still pending because no authorized phone or configured emulator was
 available during implementation.
 
